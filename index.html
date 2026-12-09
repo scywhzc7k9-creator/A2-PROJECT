@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A2 Startup Project · Modular Classroom</title>
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body id="inicio">
+<header class="top">
+<a class="brand" href="#inicio"><img src="./assets/images/valset-logo.png" alt="Valset logo" width="46" height="46"><strong>Modular Classroom</strong></a>
+<div class="school-mark"><img width="49" height="49" src="./assets/images/instituto-jean-piaget.png" alt="Instituto Jean Piaget logo"><span>Instituto Jean Piaget</span></div>
+<nav aria-label="Main navigation"><a href="#inicio" data-page="inicio">Home</a><a href="#modelos" data-page="modelos">Models and plans</a><a href="#autor">About me</a><button class="mode guide-open" type="button" id="guide-open" aria-haspopup="dialog">Quick guide</button></nav>
+</header>
+<dialog class="welcome-dialog" id="welcome-guide" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+<div class="welcome-header">
+<button class="welcome-close" type="button" id="welcome-close" aria-label="Close welcome guide">×</button>
+<div class="welcome-intro">
+<p class="eyebrow">A2 Startup Project</p>
+<h2 id="welcome-title">Welcome to Modular Classroom</h2>
+<p id="welcome-description">Explore Teacher Jamie’s example of the <strong>A2 Startup Project</strong>. Click each comic panel to try an activity.</p>
+</div>
+<figure class="welcome-host">
+<div class="welcome-portrait"><img src="./assets/images/teacher-jamie-reference.png" width="1706" height="1106" alt="Illustration of Teacher Jamie holding an open book"></div>
+<figcaption>Teacher Jamie</figcaption>
+</figure>
+</div>
+<div class="welcome-body">
+<ol>
+<li><a class="welcome-card" href="#demo" data-guide-target="demo">
+<div class="comic-head"><span class="mission-number" aria-hidden="true">1</span><strong>Move the room</strong></div>
+<img class="comic-art" src="./assets/images/move-the-room.webp" alt="">
+<span class="comic-caption">Switch to Group work and see how the seats move.<span class="comic-arrow" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="welcome-card" href="#magnet-demo" data-guide-target="magnet-demo">
+<div class="comic-head"><span class="mission-number" aria-hidden="true">2</span><strong>Pin a card</strong></div>
+<img class="comic-art" src="./assets/images/pin-a-card.webp" alt="">
+<span class="comic-caption">Choose a card and add it to the magnetic wall.<span class="comic-arrow" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="welcome-card" href="#anotacion" data-guide-target="anotacion">
+<div class="comic-head"><span class="mission-number" aria-hidden="true">3</span><strong>Try a digital pen</strong></div>
+<img class="comic-art" src="./assets/images/try-a-digital-pen.webp" alt="">
+<span class="comic-caption">Underline the preposition in the English activity.<span class="comic-arrow" aria-hidden="true">↗</span></span>
+</a></li>
+</ol>
+<div class="welcome-footer">
+<p><strong>Think like a designer.</strong> What would you change in your classroom?</p>
+<div class="welcome-actions">
+<a href="#modelos" data-guide-target="modelos">Open the 3D model</a>
+<button class="mode welcome-start" type="button" id="welcome-start">Start exploring</button>
+</div>
+</div>
+</div>
+</dialog>
+
+<main>
+<div id="home-page">
+<section class="hero">
+<div>
+<p class="eyebrow">A2 Startup Project</p>
+<h1>Modular <em>Classroom</em></h1>
+<p>Magnetic panels, movable furniture and visual resources help teachers switch between instruction, group work and exhibitions in one classroom.</p>
+<div class="event-actions">
+<a class="cta" href="#modelos">Explore the 3D classroom <span aria-hidden="true">↗</span></a>
+<a href="#demo" class="hero-link">See the demo ↓</a>
+</div>
+<dl class="hero-specs">
+<div><dt>15</dt><dd>seats</dd></div>
+<div><dt>3</dt><dd>layouts</dd></div>
+<div><dt>10.8 × 9 m</dt><dd>classroom</dd></div>
+</dl>
+</div>
+<a href="#modelos" class="hero-preview" aria-label="Open the Modular Classroom 3D model">
+<canvas id="hero-model" aria-hidden="true"></canvas>
+<div class="preview-caption"><span>Classroom model</span><strong>Open 3D model ↗</strong></div>
+</a>
+</section>
+
+<div class="guide-strip" aria-label="Challenge progress">
+<p id="challenge-progress" role="status">0 of 3 challenges complete</p>
+<a href="#demo">Try the classroom challenges ↓</a>
+</div>
+<section id="demo" class="demo" aria-labelledby="demo-title">
+<p class="eyebrow">Product demo</p>
+<h2 id="demo-title">One classroom, three layouts</h2>
+<p class="hint">Switch between layouts and explore the five zones. The classroom is designed for up to 15 students.</p>
+<nav aria-label="Classroom layout">
+<button type="button" class="mode" data-mode="lesson" aria-pressed="true">Teach</button>
+<button type="button" class="mode" data-mode="teams" aria-pressed="false">Group work</button>
+<button type="button" class="mode" data-mode="show" aria-pressed="false">Exhibit</button>
+</nav>
+
+<div class="layout">
+<section class="panel">
+<h2>Classroom plan</h2>
+<p class="hint">Select a zone. The star shows where each activity starts.</p>
+<div class="room">
+<button type="button" class="zone" data-zone="projection" aria-pressed="true"><span aria-hidden="true">▣</span>Projection wall <time id="wall-clock" aria-label="Local time" datetime="00:00">--:--</time></button>
+<button type="button" class="zone" data-zone="magnetic" aria-pressed="false"><span aria-hidden="true">🧲</span>Magnetic wall</button>
+<button type="button" class="zone" data-zone="stations" aria-pressed="false"><span aria-hidden="true">▦</span>Chairs with writing tablets<span id="desks" class="desks" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<button type="button" class="zone" data-zone="gallery" aria-pressed="false"><span aria-hidden="true">▤</span>Display gallery</button>
+<button type="button" class="zone" data-zone="storage" aria-pressed="false"><span aria-hidden="true">▥</span>Teacher station</button>
+</div>
+<p class="entry">Entrance and circulation · Concept plan, not to scale</p>
+<p id="mode-note" aria-live="polite"></p>
+</section>
+
+<section class="panel" id="zone-detail" aria-live="polite">
+<h2 id="zone-title"></h2>
+<p id="zone-copy"></p>
+<dl>
+<dt>Components</dt><dd id="zone-materials"></dd>
+<dt>Example from an English lesson</dt><dd id="zone-example"></dd>
+</dl>
+</section>
+</div>
+
+</section>
+<div class="demo-tools">
+<div class="magnet-demo" id="magnet-demo" aria-labelledby="board-title">
+<h2 id="board-title">Try the magnetic wall</h2>
+<p>Select a card to add or remove it.</p>
+<div class="board" id="board" aria-label="Board with attached cards"><span id="board-empty">Your classroom board</span></div>
+<div class="magnet-tray" aria-label="Available cards">
+<button type="button" class="magnet yellow" aria-pressed="false">Question of the day</button>
+<button type="button" class="magnet pink" aria-pressed="false">Key words</button>
+<button type="button" class="magnet green" aria-pressed="false">Team roles</button>
+</div>
+<p id="board-status" class="sr-only" role="status"></p>
+</div>
+<section class="panel media">
+<h2>Projection demo</h2>
+<p class="small">Open an image, video or audio file from your device to try a teaching resource.</p>
+<label for="media-file" class="small">Choose a local file</label><br>
+<input id="media-file" type="file" accept="image/*,video/*,audio/*">
+<p id="media-status" role="status" class="small"></p>
+<div id="preview"></div>
+</section>
+<section class="panel annotation-demo" id="anotacion" aria-labelledby="annotation-title">
+<h2 id="annotation-title">Try the digital pens</h2>
+<p>Choose a colour and draw on the example using a mouse, trackpad or touchscreen.</p>
+<div class="annotation-tools" aria-label="Annotation controls">
+<button class="mode" type="button" data-ink="#236caf" aria-pressed="true">Blue</button>
+<button class="mode" type="button" data-ink="#317d52" aria-pressed="false">Green</button>
+<button class="mode" type="button" data-ink="#ad4867" aria-pressed="false">Pink</button>
+<button class="mode" type="button" id="clear-ink">Clear annotations</button>
+</div>
+<div class="annotation-stage">
+<p class="eyebrow">Sample activity</p>
+<h3>Where is the book?</h3>
+<p>The book is <strong>under</strong> the desk.</p>
+<p class="small">Underline the preposition.</p>
+<canvas id="annotation-canvas" width="1000" height="300" aria-label="Drawing area over the example"></canvas>
+</div>
+<p id="ink-status" role="status" class="sr-only"></p>
+<p class="small">The digital pens are designed to work without disposable ink cartridges. Return them to the dock to recharge.</p>
+</section>
+
+</div>
+<section id="autor" class="founder" aria-labelledby="founder-title">
+<div class="bio">
+<p class="eyebrow">About me</p>
+<h2 id="founder-title">Jamie Bjørn Valset Nuñez</h2>
+<p class="role">English teacher · Instructional designer</p>
+<p>I hold a master’s degree in Education Sciences from Universidad Internacional de La Rioja and a bachelor’s degree in Tourism Business Administration. I have taught in secondary, upper secondary and higher education, as well as in language programmes.</p>
+<p>At Instituto Jean Piaget, I design visual resources, activities and English projects for A1 and A2 learners. Modular Classroom grew out of that experience. It helps teachers switch activities with resources to hand and the room ready for the group.</p>
+</div>
+<div class="intro">
+<h3>Introduction video</h3>
+<video src="./assets/video/teacher-jamie-introduction.mp4" id="founder-video" controls playsinline preload="none" poster="./assets/images/valset-logo.png">Your browser does not support HTML video.</video>
+</div>
+</section>
+</div>
+<section id="modelos" hidden aria-labelledby="modelos-title">
+<div class="blueprint-intro">
+<p class="eyebrow">Product design</p>
+<h1 id="modelos-title">Models and plans</h1>
+<p>Explore the proposed layout for <strong>up to 15 students</strong>. The teacher faces the group. Storage sits along the sides and rear, with space between the zones.</p>
+</div>
+<div class="model-toolbar">
+<fieldset>
+<legend>View</legend>
+<button type="button" class="mode" data-view="3d" aria-pressed="true">3D classroom</button>
+<button type="button" class="mode" data-view="plan" aria-pressed="false">Floor plan</button>
+<button type="button" class="mode" data-view="desk" aria-pressed="false">Furniture and equipment in 3D</button>
+</fieldset>
+<label for="model-layout" id="layout-label">Layout
+<select id="model-layout"><option value="lesson">Teach · 5 × 3</option><option value="teams">Group work · 3 groups of 5</option><option value="show">Exhibit · open central aisle</option></select></label>
+<label for="furniture-choice" id="furniture-label" hidden>Item
+<select id="furniture-choice">
+<option value="desk">Chair with writing tablet</option><option value="teacherDesk">Teacher’s desk</option><option value="teacherChair">Teacher’s chair</option><option value="storage">Teacher’s cupboard</option><option value="cubbies">Bag storage unit</option><option value="cart">Teacher’s trolley</option><option value="magnetic">Magnetic wall</option><option value="projection">Projection wall</option><option value="gallery">Display gallery</option>
+</select></label>
+</div>
+<div class="model-toolbar" id="camera-tools" aria-label="Camera controls">
+<button class="mode" type="button" data-camera="left">Rotate left</button>
+<button class="mode" type="button" data-camera="right">Rotate right</button>
+<button class="mode" type="button" data-camera="reset">Reset camera</button>
+</div>
+<div class="model-toolbar" id="drawer-tools" hidden>
+<button type="button" class="mode" id="drawer-toggle" aria-pressed="true">Close drawer</button>
+<label for="teacher-id">Teacher ID <input id="teacher-id" type="text" value="JVALSET" maxlength="12" size="12" autocomplete="off"></label>
+</div>
+<div class="model-stage">
+<canvas id="room-model" role="img" aria-label="Classroom and furniture model. Dimensions and components are listed below.">A component guide is available below the model.</canvas>
+<div id="model-tooltip" aria-hidden="true" hidden></div>
+<p class="model-readout" id="model-readout" aria-live="polite"></p>
+</div>
+<section id="parts-guide" class="parts-guide" hidden aria-labelledby="parts-title">
+<h2 id="parts-title">Parts and uses</h2>
+<div id="parts-buttons"></div>
+<p id="part-description" aria-live="polite">Select a part to highlight it and see what it does.</p>
+</section>
+<section class="inventory" aria-labelledby="inventory-title">
+<h2 id="inventory-title">Furniture and equipment guide</h2>
+<div class="inventory-grid">
+<details open><summary>15 chairs with writing tablets</summary><p>Each chair has a seat, a ventilated backrest, a side writing tablet, a cup holder and an under-seat tray for a school bag. Castors make the chairs easy to rearrange.</p><button class="mode" type="button" data-focus="desk">View chair in 3D</button><figure class="chair-reference"><img width="170" height="194" alt="Grey chair with a writing tablet, ventilated backrest, under-seat tray and castors" src="./assets/images/student-chair-reference.png"><figcaption>Chair reference</figcaption></figure></details>
+<details><summary>3 bag storage units</summary><p>Three low units with five compartments each provide one space per student. They sit behind the chairs, clear of the rear entrance.</p><button class="mode" type="button" data-focus="cubbies">View storage unit in 3D</button></details>
+<details><summary>1 teacher’s cupboard</summary><p>The cupboard has an upper shelf, a file divider, a shelf for teaching kits, a lower compartment and a lockable laptop or tablet drawer with an editable ID plate.</p><button class="mode" type="button" data-focus="storage">View cupboard in 3D</button></details>
+<details><summary>1 teacher’s desk</summary><p>The front desk has a worktop for lesson preparation and a laptop, a cable guide and a stationery drawer. The teacher’s chair faces the group.</p><button class="mode" type="button" data-focus="teacherDesk">View desk in 3D</button></details>
+<details><summary>1 teacher’s chair</summary><p>The chair has a backrest, armrests and castors. It sits behind the desk and faces the 15 student seats.</p><button class="mode" type="button" data-focus="teacherChair">View teacher’s chair in 3D</button></details>
+<details><summary>1 teacher’s trolley</summary><p>Three trays, a handle and castors make it easy to hand out and collect resources.</p><button class="mode" type="button" data-focus="cart">View trolley in 3D</button></details>
+<details><summary>1 magnetic wall</summary><p>Three writable steel panels hold vocabulary cards, the lesson agenda and team roles. The centre panel is for the current activity.</p><button class="mode" type="button" data-focus="magnetic">View wall in 3D</button></details>
+<details><summary>1 projection wall</summary><p>A matt screen shows images, slides and videos. An interactive side panel displays instructions and takes handwritten notes from rechargeable digital pens. The dock stores and recharges the pens.</p><button class="mode" type="button" data-focus="projection">View projection wall in 3D</button></details>
+<details><summary>1 display gallery</summary><p>A display rail and panel on the side wall hold posters and student work. Change the display for each project.</p><button class="mode" type="button" data-focus="gallery">View gallery in 3D</button></details>
+</div>
+</section>
+<p class="model-foot">Concept dimensions: 10.80 × 9.00 m. Check dimensions and circulation distances on site before manufacture.</p>
+</section>
+</main>
+<footer>Teacher Jamie · A2 Startup Project</footer>
+
+
+<script src="./js/demo.js"></script>
+<script src="./js/models.js"></script>
+<script src="./js/welcome.js"></script>
+</body>
+</html>
